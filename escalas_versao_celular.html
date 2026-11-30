@@ -750,6 +750,34 @@
       padding:2px 8px; margin-left:8px;
       min-width:22px; flex-shrink:0;
     }
+    /* ── DEVOCIONAL DO DIA ── */
+    .devocional-card {
+      background: linear-gradient(135deg, #1a1000 60%, #2d1a00);
+      border: 1.5px solid var(--ouro-borda);
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+      margin-bottom: 16px;
+    }
+    .devocional-header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .devocional-label {
+      font-size: 11px; font-weight: 800; color: var(--ouro);
+      text-transform: uppercase; letter-spacing: 1.4px; flex: 1;
+    }
+    .devocional-data {
+      font-size: 10px; color: var(--texto-sub); font-weight: 600;
+    }
+    .devocional-verso {
+      font-size: 15px; font-weight: 700; color: var(--ouro-brilho);
+      text-align: center; line-height: 1.6; font-style: italic;
+      margin-bottom: 8px;
+    }
+    .devocional-ref {
+      font-size: 12px; color: var(--ouro); text-align: right;
+      font-weight: 700;
+    }
     /* ── PALAVRA DO DIA / AVISO ── */
     .palavra-card {
       background:#111100; border:1px solid var(--ouro-borda);
@@ -921,6 +949,17 @@
 
   <!-- ═══ ESCALAS ═══ -->
   <div id="tela-escalas" class="tela active">
+
+    <!-- DEVOCIONAL DO DIA -->
+    <div class="devocional-card" id="devocionalCard">
+      <div class="devocional-header">
+        <span>📖</span>
+        <span class="devocional-label">Devocional do Dia</span>
+        <span class="devocional-data" id="devocionalData"></span>
+      </div>
+      <div class="devocional-verso" id="devocionalTexto"></div>
+      <div class="devocional-ref" id="devocionalRef"></div>
+    </div>
 
     <!-- ÚLTIMA ESCALA -->
     <div id="escalaAnterior" class="card hidden">
@@ -2094,6 +2133,19 @@
   // FAB visível na aba inicial (escalas)
   const fabInit = document.getElementById('fabGerar');
   if (fabInit) fabInit.style.display = 'flex';
+  // Devocional do dia
+  (function() {
+    const v = getPalavraDoDia();
+    const d = document.getElementById('devocionalTexto');
+    const r = document.getElementById('devocionalRef');
+    const dt = document.getElementById('devocionalData');
+    if (d) d.textContent = '“' + v.t + '”';
+    if (r) r.textContent = '— ' + v.r;
+    if (dt) {
+      const hoje = new Date();
+      dt.textContent = hoje.toLocaleDateString('pt-BR', {day:'2-digit',month:'short'});
+    }
+  })();
 </script>
 
 <!-- MODAL EDIÇÃO RÁPIDA -->
